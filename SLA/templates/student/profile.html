@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2c3e50, #4ca1af);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .profile-card {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 450px;
+      width: 100%;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .profile-card h2 {
+      font-size: 2rem;
+      color: #1565c0;
+      margin-bottom: 20px;
+    }
+
+    .profile-card p {
+      font-size: 1.1rem;
+      color: #444;
+      margin: 12px 0;
+      background: #f7f7f7;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    footer {
+      background: rgba(255,255,255,0.9);
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      color: #333;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <main>
+    <div class="profile-card">
+      <h2>Your Profile</h2>
+      <p><strong>Name:</strong> {{ Signupdata_db.usernamedb }}</p>
+      <p><strong>Email:</strong> {{ Signupdata_db.emaildb }}</p>
+      <p><strong>Phone:</strong> {{ Signupdata_db.contactdb }}</p>
+    </div>
+  </main>
+
+  {% include 'footer.html' %}
+</body>
+</html>

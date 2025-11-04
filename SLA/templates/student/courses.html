@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Playlists</title>
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #2c3e50, #4ca1af);
+    }
+
+    main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 40px 20px;
+    }
+
+    h1 {
+        color: #ffffff;
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+    }
+
+    /* Search form styling */
+    form {
+        display: flex;
+        align-items: center;
+        background: white;
+        padding: 8px 12px;
+        border-radius: 30px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+        max-width: 400px;
+        width: 100%;
+    }
+
+    form input[type="text"] {
+        flex: 1;
+        padding: 10px 15px;
+        border: none;
+        outline: none;
+        border-radius: 30px;
+        font-size: 1rem;
+    }
+
+    form button {
+        background: #42a5f5;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    form button:hover {
+        background: #1e88e5;
+    }
+
+    .playlist-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 900px;
+    }
+
+    .playlist-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .playlist-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .playlist-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.3rem;
+        color: #1565c0;
+    }
+
+    .playlist-card p {
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    /* Button styles */
+    .playlist-card a {
+        display: inline-block;
+        margin: 10px 5px 0;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #1e88e5, #8b5c9e);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .playlist-card a:hover {
+        background: linear-gradient(135deg, #8b5c9e, #1e88e5);
+        transform: scale(1.05);
+    }
+
+    /* Differentiate PDFs button */
+    .playlist-card a.secondary-btn {
+        background: linear-gradient(135deg, #43a047, #66bb6a);
+    }
+
+    .playlist-card a.secondary-btn:hover {
+        background: linear-gradient(135deg, #66bb6a, #43a047);
+    }
+
+    /* Back to Dashboard button */
+    .back-btn {
+        margin-top: 40px;
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 30px;
+        text-decoration: none;
+        background: linear-gradient(135deg, #56bd5f, #1e88e5);
+        color: #fff;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .back-btn:hover {
+        background: linear-gradient(135deg, #1e88e5, #56bd5f);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+</style>
+</head>
+<body>
+    {% include 'header.html' %}
+    <main>
+        <h1>Your Playlists</h1>
+        <form method="get">
+            <input type="text" name="search" placeholder="Search playlists...">
+            <button type="submit">Search</button>
+        </form>
+        <div class="playlist-container">
+            {% for playlist in playlists %}
+                <div class="playlist-card">
+                    <h3>{{ playlist.title }}</h3>
+                    <p><b>{{ playlist.description }}</b></p>
+                    <a href="{% url 'student_playlist_detail' playlist.id %}">View Playlist</a>
+                    <a href="{% url 'teacher_pdf_details' playlist.id %}" class="secondary-btn">View PDFs</a>
+                </div>
+            {% empty %}
+                <p>No playlists assigned to you.</p>
+            {% endfor %}
+        </div>
+
+        {% for i in s_playlists %}
+            <div class="playlist-card">
+                <h3>{{ i.title }}</h3>
+                <p>{{ i.description }}</p>
+                <a href="{% url 'student_playlist_detail' i.id %}">View Playlist</a>
+                <a href="{% url 'teacher_pdf_details' i.id %}" class="secondary-btn">View PDFs</a>
+            </div>
+        {% endfor %}
+
+        <!-- Back button -->
+        <a href="{% url 'student_index' %}" class="back-btn">⬅ Back to Dashboard</a>
+    </main>
+    {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SLA</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #4CA1AF, #2C3E50);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-style: italic;
+        }
+        .center-box {
+            background: rgba(255,255,255,0.92);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            color: #2C3E50;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        select, input, button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            font-style: italic;
+        }
+        button {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #2ecc71, #3498db);
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        .error {
+            background: #e74c3c;
+            color: white;
+        }
+        .success {
+            background: #27ae60;
+            color: white;
+        }
+        .note-box {
+  
+  color: #02272e;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+    </style>
+</head>
+
+
+<body>
+{% if signup_success %}
+<div id="signup-success-alert" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#27ae60;color:white;padding:16px 32px;border-radius:8px;z-index:9999;font-size:1.1rem;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+    Signup successful! Please login.
+</div>
+<script>
+    setTimeout(function() {
+        document.getElementById('signup-success-alert').style.display = 'none';
+    }, 1000);
+</script>
+{% endif %}
+
+{% include 'header.html' %}
+
+<main>
+    <div class="center-box">
+        {% if messages.error %}
+            <div class="message error">{{ messages.error }}</div>
+        {% elif messages.success %}
+            <div class="message success">{{ messages.success }}</div>
+        {% endif %}
+
+        {% if not usertype %}
+            <!-- Step 1: Select account type -->
+            <h1>🔑 Login to SLA</h1>
+            <form method="post">
+                {% csrf_token %}
+                <select name="usertype" required>
+                    <option value="">-- Choose --</option>
+                    <option value="Teacher">👨‍🏫 Teacher</option>
+                    <option value="Student">🎓 Student</option>
+
+                </select>
+                <button type="submit">Next</button>
+            </form>
+
+        {% elif usertype == "Teacher" %}
+            <!-- Step 2: Teacher login -->
+            <h1>👨‍🏫 Teacher Login</h1>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="usertype" value="Teacher">
+                <input type="text" name="login_id" placeholder="Your ID" required>
+                <input type="text" name="Department" placeholder="Department" required>
+                <input type="password" name="password" placeholder="Your Password" required>
+                <button type="submit">Login</button>
+                <p  class="note-box">🔒 " Secure login is our priority."</p>
+            </form>
+
+        {% elif usertype == "Student" %}
+            <!-- Step 2: Student login -->
+            <h1>🎓 Student Login</h1>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="usertype" value="Student">
+                <input type="text" name="login_id" placeholder="Your ID" required>
+                <input type="text" name="Department" placeholder="Department" required>
+                <input type="password" name="password" placeholder="Your Password" required>
+                <button type="submit">Login</button>
+                <p class="note-box">🔒 " Secure login is our priority."</p>
+            </form>
+        {% endif %}
+    </div>
+</main>
+
+{% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - SLA</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(135deg, #2c3e50, #4ca1af);
+      background-size: cover;
+      color: #3b2f2f;
+      line-height: 1.8;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 60px auto;
+      padding: 40px 60px;
+      background: rgba(255, 248, 220, 0.95);
+      border: 2px solid #bfa76f;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    main::before, main::after {
+      content: "✦";
+      position: absolute;
+      font-size: 22px;
+      color: #8b6f47;
+    }
+    main::before {
+      top: 10px;
+      left: 15px;
+    }
+    main::after {
+      bottom: 10px;
+      right: 15px;
+    }
+
+    h1, h2 {
+      font-family: 'Garamond', serif;
+      text-align: center;
+      color: #4a2c2a;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      border-bottom: 2px solid #bfa76f;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    h2 {
+      margin-top: 35px;
+      font-size: 1.5em;
+      text-decoration: underline;
+    }
+
+    p, ul, li {
+      font-size: 1.1em;
+      text-align: justify;
+    }
+
+    ul {
+      margin-left: 30px;
+      list-style-type: square;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #5c3d2e;
+    }
+
+    .feature {
+      background: #f5e6c8;
+      margin: 12px 0;
+      padding: 12px 18px;
+      border-left: 5px solid #8b6f47;
+      border-radius: 6px;
+      font-style: italic;
+    }
+
+    i {
+      display: block;
+      margin-top: 25px;
+      text-align: center;
+      font-size: 1.1em;
+      color: #5a4634;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  {% include 'header.html' %}
+  <main>
+    <h1>About SLA</h1>
+    <p>
+      <span class="highlight">Student Learning Application (SLA)</span> is a modern and interactive platform that connects teachers and students in a seamless online learning environment. Our goal is to empower educators to teach effectively and provide students with the tools they need to succeed.
+    </p>
+
+    <h2>For Teachers</h2>
+    <p>Teachers can enjoy a powerful and intuitive interface that allows them to:</p>
+    <div class="feature">🎓 Create and organize courses with ease</div>
+    <div class="feature">📹 Upload video lessons and tutorials</div>
+    <div class="feature">📊 Track student progress and performance</div>
+    <div class="feature">📝 Manage quizzes and assignments efficiently</div>
+
+    <h2>For Students</h2>
+    <p>Students gain access to a fully interactive learning experience where they can:</p>
+    <div class="feature">📚 Access custom playlists and course videos anytime</div>
+    <div class="feature">🖥 Watch lessons on any device, anywhere</div>
+    <div class="feature">📝 Take quizzes and track personal progress</div>
+    <div class="feature">🎯 Manage and plan your learning journey effectively</div>
+
+    <h2>About the Founder</h2>
+    <p>
+      SLA was created by <span class="highlight">Rajat Chouksey</span>, a passionate software engineer and lifelong learner who believes that education should be accessible to everyone. With a vision to combine technology and learning, Rajat designed SLA to empower both educators and students with tools that make online learning engaging and effective.
+    </p>
+
+    <h2>Our Mission & Vision</h2>
+    <p>
+      <b>Mission:</b> To make quality education accessible, interactive, and engaging for everyone.<br>
+      <b>Vision:</b> To become a leading platform where teachers can teach with freedom and students can learn with passion.
+    </p>
+
+    <h2>Key Features</h2>
+    <ul>
+      <li>Custom Playlists and Video Lessons</li>
+      <li>Secure Login and Personalized Dashboards</li>
+      <li>Easy Course and Quiz Management</li>
+      <li>Responsive, User-Friendly Interface</li>
+      <li>Progress Tracking and Reports</li>
+      <li>Accessible on Mobile and Desktop</li>
+    </ul>
+
+    <i>Thank you for choosing SLA as your learning partner. Let's make learning fun and meaningful!</i>
+  </main>
+  {% include 'footer.html' %}
+</body>
+</html> 

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Detail</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2c3e50, #4ca1af);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    main {
+      background: #ffffff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #1565c0;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    form strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto 25px;
+      max-width: 400px;
+      text-align: left;
+    }
+
+    ul li {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    label {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f7f7f7;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    label:hover {
+      background: #e3f2fd;
+      transform: translateY(-2px);
+    }
+
+    input[type="radio"] {
+      transform: scale(1.2);
+      accent-color: #1565c0;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      background: #42a5f5;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #1e88e5;
+      transform: translateY(-2px);
+    }
+
+    .empty {
+      text-align: center;
+      font-size: 1rem;
+      color: #888;
+      margin-top: 20px;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .result h3 {
+      font-size: 1.5rem;
+      color: #2c3e50;
+    }
+
+    .result p {
+      font-size: 1.2rem;
+      color: #34495e;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>{{ quiz.title }}</h2>
+    <p>{{ quiz.description }}</p>
+
+    {% if result %}
+      <div class="result">
+        <h3>Your Result</h3>
+        <p>You scored <strong>{{ result.score }}</strong> out of <strong>{{ result.total }}</strong>.</p>
+        <p>Thank you for completing the quiz!</p>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" name="action" value="home">Back to home</button>
+        </form>
+      </div>
+    {% elif current_question %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="question_index" value="{{ question_index }}">
+
+        <strong>Q{{ question_index|add:1 }}: {{ current_question.question_text }}</strong>
+
+        <ul>
+          {% for option in current_question.options %}
+            <li>
+              <label>
+                <input type="radio" name="selected_option" value="{{ option }}" required>
+                {{ option }}
+              </label>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <div class="btn-group">
+          {% if question_index > 0 %}
+            <button type="submit" name="action" value="previous">Previous Question</button>
+          {% endif %}
+          
+          {% if question_index < questions|length|add:-1 %}
+            <button type="submit" name="action" value="next">Next Question</button>
+          {% else %}
+            <button type="submit" name="action" value="finish">Finish Quiz</button>
+          {% endif %}
+        </div>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'submit_quiz' quiz.id %}">
+        {% csrf_token %}
+        {% for question in questions %}
+          <div>
+            <p>{{ forloop.counter }}. {{ question.question_text }}</p>
+            {% for opt in question.options %}
+              <label>
+                <input type="radio" name="question_{{ forloop.parentloop.counter0 }}" value="{{ opt }}" required>
+                {{ opt }}
+              </label>
+            {% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit">Submit Quiz</button>
+      </form>
+    {% endif %}
+  </main>
+</body>
+</html>

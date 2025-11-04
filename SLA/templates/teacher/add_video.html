@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Video to Playlist</title>
+<style>
+    /* Reset & Font */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #4CA1AF, #2C3E50);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    form {
+        background-color: #ffffffdd;
+        padding: 40px 35px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 550px;
+        transition: transform 0.3s;
+    }
+
+    form:hover {
+        transform: translateY(-5px);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+        font-size: 32px;
+        font-weight: 600;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #555;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    textarea,
+    select {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="file"]:focus,
+    textarea:focus,
+    select:focus {
+        border-color: #6c63ff;
+        outline: none;
+        box-shadow: 0 0 10px rgba(108, 99, 255, 0.3);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(90deg, #6c63ff, #ff6f91);
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+    }
+
+    button:hover {
+        background: linear-gradient(90deg, #574fd6, #e05578);
+        box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
+        transform: translateY(-2px);
+    }
+
+    select {
+        cursor: pointer;
+    }
+
+    .alert {
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+    }
+
+    .alert-danger {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+    }
+</style>
+</head>
+<body>
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2>Add Video to Playlist</h2>
+    
+    <label for="playlist">Select Playlist:</label>
+    <select name="playlist" id="playlist" required>
+        {% for playlist in playlists %}
+            <option value="{{ playlist.id }}">{{ playlist.title }}</option>
+        {% endfor %}
+    </select>
+    
+    <label for="title">Video Title:</label>
+    <input type="text" name="title" id="title" placeholder="Enter video title" required>
+    
+    <label for="video_file">Upload Video File:</label>
+    <input type="file" name="video_file" id="video_file" accept="video/*" required>
+    
+    <label for="description">Description:</label>
+    <textarea name="description" id="description" placeholder="Write here what you explained in the video"></textarea>
+
+    <button type="submit">Add Video</button>
+</form>
+{% endblock %}
+
+</body>
+</html>

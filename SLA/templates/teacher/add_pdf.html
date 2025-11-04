@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add PDF to Playlist</title>
+<style>
+    /* Reset & Font */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #4CA1AF, #2C3E50);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    form {
+        background: #fff;
+        padding: 40px 35px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        width: 100%;
+        max-width: 600px;
+        transition: transform 0.3s;
+        position: relative;
+    }
+
+    form:hover {
+        transform: translateY(-5px);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 10px;
+        color: #2c3e50;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .form-header-line {
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #6c63ff, #ff6f91);
+        margin: 10px auto 25px;
+        border-radius: 2px;
+    }
+
+    p.subtext {
+        text-align: center;
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #444;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    select {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 22px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="file"]:focus,
+    select:focus {
+        border-color: #6c63ff;
+        outline: none;
+        box-shadow: 0 0 10px rgba(108, 99, 255, 0.25);
+    }
+
+    .button-group {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    button {
+        padding: 14px 30px;
+        background: linear-gradient(90deg, #6c63ff, #ff6f91);
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+    }
+
+    button:hover {
+        background: linear-gradient(90deg, #574fd6, #e05578);
+        box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
+        transform: translateY(-2px);
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    select {
+        cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+        form {
+            padding: 25px 20px;
+        }
+        button {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2>Add PDF to Playlist</h2>
+    <div class="form-header-line"></div>
+    <p class="subtext">Upload study materials, notes, or assignments in PDF format for your chosen playlist.</p>
+    
+    <!-- Select Playlist -->
+    <label for="playlist">Select Playlist:</label>
+    <select name="playlist" id="playlist" required>
+        {% for playlist in playlists %}
+            <option value="{{ playlist.id }}">{{ playlist.title }}</option>
+        {% endfor %}
+    </select>
+    
+    <!-- PDF Title -->
+    <label for="title">PDF Title:</label>
+    <input type="text" name="title" id="title" placeholder="E.g. Chapter 2 - Thermodynamics Notes" required>
+
+    <!-- PDF File Upload -->
+    <label for="pdf_file">Upload PDF File:</label>
+    <input type="file" name="pdf_file" id="pdf_file" accept="application/pdf" required>
+
+    <!-- Finish Button -->
+    <div class="button-group">
+        <button type="submit">✅ Finish</button>
+    </div>
+</form>
+{% endblock %}
+
+</body>
+</html>

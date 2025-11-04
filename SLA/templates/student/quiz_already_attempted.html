@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Already Attempted</title>
+</head>
+<body>
+    <h1>{{ student.usernamedb }}</h1>
+    <h2>You have already attempted the quiz: {{ quiz.title }}</h2>
+    <a href="{% url 'student_quizzes' %}">Back to Quizzes</a>
+</body>
+</html>

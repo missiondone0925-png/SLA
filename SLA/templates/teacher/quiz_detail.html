@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Quiz View</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px;
+
+            /* Engineering Blueprint Background */
+            background-color: #0d1b2a;
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: #fff;
+        }
+
+        main {
+            background: rgba(255, 255, 255, 0.95);
+            color: #222;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            width: 850px;
+            max-width: 95%;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p.description {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-left: 6px solid #1565c0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        .question-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #0d47a1;
+        }
+
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .options li {
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: #f1f1f1;
+            transition: 0.3s;
+            border: 1px dashed #bbb;
+        }
+
+        .options li:hover {
+            background: #e0e0e0;
+        }
+
+        .correct {
+            background: #c8e6c9 !important;
+            color: #2e7d32;
+            font-weight: bold;
+            border: 1px solid #2e7d32;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #1565c0;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .back-link:hover {
+            background: #0d47a1;
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <h2>{{ quiz.title }}</h2>
+        <p class="description">{{ quiz.description }}</p>
+
+        {% if questions %}
+            {% for question in questions %}
+                <div class="question-card">
+                    <div class="question-title">
+                        Q{{ forloop.counter }}. {{ question.text }}
+                    </div>
+                    <ul class="options">
+                        {% for option in question.options %}
+                            <li class="{% if option.is_correct %}correct{% endif %}">
+                                {{ option.text }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No questions available for this quiz.</p>
+        {% endif %}
+
+        <a href="{% url 'teacher_quizzes' %}" class="back-link">⬅ Back to Quizzes</a>
+    </main>
+</body>
+</html>

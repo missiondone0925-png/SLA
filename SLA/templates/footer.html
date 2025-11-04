@@ -1,0 +1,85 @@
+{% load static %}
+<style>
+    .footer { background: linear-gradient(135deg, rgba(44, 62, 80, 0.95), rgba(31, 42, 56, 0.95)); color: white; padding: 20px 15px; box-shadow: 0 -4px 15px rgba(0,0,0,0.2); font-size: 0.9rem; position: relative; z-index: 10; backdrop-filter: blur(5px); transition: background 0.3s ease; }
+        .light-theme .footer { background: linear-gradient(135deg, rgba(161, 196, 253, 0.95), rgba(194, 233, 251, 0.95)); color: #2c3e50; }
+        .footer-sections { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-top: 10px; }
+        .footer-section { flex: 1; min-width: 200px; }
+        .footer-section h3 { font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px; margin-bottom: 8px; font-family: 'Playfair Display', serif; }
+        .light-theme .footer-section h3 { border-bottom: 1px solid rgba(44, 62, 80, 0.2); }
+        .footer-section ul { list-style: none; padding: 0; margin: 0; }
+        .footer-section ul li { margin-bottom: 6px; }
+        .footer-section a { color: #f1c40f; text-decoration: none; transition: all 0.3s ease; }
+        .footer-section a:hover { text-decoration: underline; color: #ffffff; }
+        /* FIXED: Footer links in light theme */
+        .light-theme .footer-section a { color: #2c3e50; }
+        .light-theme .footer-section a:hover { color: #4ca1af; text-decoration: underline; }
+        .social-links { list-style: none; display: flex; gap: 10px; padding: 0; margin-top: 8px; flex-wrap: wrap; }
+        .footer-bottom { text-align: center; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px; font-size: 0.85rem; }
+        .light-theme .footer-bottom { border-top: 1px solid rgba(44, 62, 80, 0.2); }
+
+        /* Animations */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .features { flex-wrap: wrap; justify-content: center; }
+            .feature { flex: 0 0 calc(50% - 20px); margin-bottom: 20px; }
+        }
+        @media (max-width: 768px) {
+            .footer-sections { flex-direction: column; gap: 20px; }
+            .footer { text-align: center; }
+            .social-links { justify-content:center; }
+            .footer-section { min-width: 100%; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            header { padding: 15px 20px; }
+            .content-wrapper { padding: 30px 20px; }
+            .main-text h1 { font-size: 2.2rem; }
+            .form-buttons { flex-direction: column; }
+            .reset-btn, .submit-btn, .recent-btn { width: 100%; justify-content: center; }
+            .features { flex-direction: column; }
+            .feature { flex: 1; width: 100%; padding: 20px 15px; }
+            .feature i { font-size: 1.8rem; width: 50px; height: 50px; }
+            .form-container { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .hero-section { flex-direction: column; gap: 20px; }
+            .feature a { white-space: normal; }
+            .theme-toggle { margin: 10px 0; }
+        }
+</style>
+
+<!-- Footer -->
+<footer class="footer">
+        <div class="footer-sections">
+            <div class="footer-section">
+                <h3><b>SLA</b></h3>
+                <p>Your one-stop solution for all your learning needs. We aim to provide quality education resources tailored for adult learners.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'signup' %}">Sign Up</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: rajatchouksey615@gmail.com</p>
+                <p>Phone: +91 9302932842</p>
+                <ul class="social-links">
+                    <li><a href="https://wa.me/9302932842" target="_blank"><i class="fab fa-whatsapp"></i> Whatsapp</a></li>
+                    <li><a href="https://t.me/rajat_chouksey06" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                    <li><a href="https://www.instagram.com/_rajat_chouksey" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 SLA. All rights reserved.</p>
+        </div>
+    </footer>

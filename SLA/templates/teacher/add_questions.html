@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Questions</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        background: linear-gradient(135deg, #4ca1af, #2c3e50);
+        padding-top: 50px;
+        color: #333;
+    }
+
+    .form-container {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 500px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #1565c0;
+        margin-bottom: 25px;
+        font-size: 2rem;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        margin-top: 15px;
+        font-size: 1rem;
+    }
+
+    input[type="text"], select {
+        width: 100%;
+        padding: 10px;
+        font-size: 1rem;
+        border: 1px solid #bbb;
+        border-radius: 8px;
+    }
+
+    select {
+        background-color: #f9f9f9;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        gap: 10px;
+    }
+
+    input[type="submit"] {
+        flex: 1;
+        padding: 12px;
+        background: #42a5f5;
+        color: #fff;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+        background: #1e88e5;
+    }
+</style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Add a Question</h1>
+    <form action="/add_questions/" method="POST">
+            <input type="hidden" name="quiz_id" value="{{ quiz_id }}">
+            {% csrf_token %}
+            <label for="question">Question:</label>
+            <input type="text" id="question" name="question" autocomplete="off" required>
+
+            <label for="options_1">Option 1:</label>
+            <input type="text" id="options_1" name="options_1" autocomplete="off" required>
+
+            <label for="options_2">Option 2:</label>
+            <input type="text" id="options_2" name="options_2" autocomplete="off" required>
+
+            <label for="options_3">Option 3:</label>
+            <input type="text" id="options_3" name="options_3" autocomplete="off" required>
+
+            <label for="options_4">Option 4:</label>
+            <input type="text" id="options_4" name="options_4" autocomplete="off" required>
+
+            <label for="correct_option">Correct Option:</label>
+            <select id="correct_option" name="correct_option" required>
+                <option value="options_1">Option 1</option>
+                <option value="options_2">Option 2</option>
+                <option value="options_3">Option 3</option>
+                <option value="options_4">Option 4</option>
+            </select>
+
+            <div class="button-container">
+                <input type="submit" name="action" value="Add Another Question">
+                <input type="submit" name="action" value="Finish">
+            </div>
+        </form>
+    </div>
+</body>
+</html>

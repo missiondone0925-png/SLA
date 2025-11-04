@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Times New Roman", Georgia, serif; /* classic italic-friendly font */
+      font-style: italic;   /* ✅ everything italic */
+      background: linear-gradient(135deg, #4ca1af, #2c3e50);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .donation-card {
+      background: #fff;
+      padding: 50px 60px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      max-width: 550px;
+      width: 100%;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      color: #2e7d32;
+      font-weight: bold;
+      font-style: italic; /* ✅ bold italic */
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: #444;
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 25px;
+      font-style: italic;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      color: #333;
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      font-style: italic;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #43a047;
+      outline: none;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .home-button {
+      display: inline-block;
+      width: 50%;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      font-style: italic;
+      color: #fff;
+      background: linear-gradient(120deg, #6c757d, #495057);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .home-button:hover {
+      background: linear-gradient(120deg, #5a6268, #343a40);
+      transform: translateY(-2px);
+    }
+
+    button {
+      width: 50%;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      font-style: italic; /* italic button text */
+      color: #fff;
+      background: linear-gradient(120deg, #0e5a1f, #43a047);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #388e3c, #35923b);
+      transform: translateY(-2px);
+    }
+
+    .trust-note {
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="donation-card">
+    <h1>Support Our Mission 💚</h1>
+    <h2>Your small contribution can create a big change!</h2>
+    <p>Together, we can make education accessible for every learner. 🙌</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <label for="name">Name</label>
+      <input type="text" name="name" placeholder="Your Name" required>
+
+      <label for="email">Email</label>
+      <input type="email" name="email" placeholder="Your Email" required>
+
+      <label for="amount">Amount (INR)</label>
+      <input type="number" name="amount" placeholder="Donation Amount" required min="1">
+
+      <div class="button-group">
+        <a href="{% url 'home' %}" class="home-button">← Go Back Home</a>
+        <button type="submit">💚 Donate Now</button>
+      </div>
+    </form>
+
+    <p class="trust-note">🔒 100% Secure | Your donation directly supports our educational mission.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Playlist | EduConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6c63ff;
+            --primary-dark: #574fd6;
+            --primary-light: #d0ceff;
+            --secondary: #4CA1AF;
+            --secondary-light: #8dc6d0;
+            --dark: #2C3E50;
+            --light: #ffffff;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --gray: #f8f9fa;
+            --gray-dark: #e9ecef;
+            --text: #333333;
+            --text-light: #6c757d;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--secondary), var(--dark));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--light);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            background: var(--primary);
+            color: var(--light);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        h2 {
+            color: var(--dark);
+            font-size: 26px;
+            margin-bottom: 10px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .tagline {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label i {
+            color: var(--primary);
+            font-size: 16px;
+            width: 20px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--gray-dark);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: var(--gray);
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+            background-color: var(--light);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        select[multiple] {
+            height: 140px;
+            padding: 10px;
+        }
+
+        select[multiple] option {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--gray-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        select[multiple] option:hover {
+            background-color: var(--primary-light);
+        }
+
+        select[multiple] option:checked {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button, .link-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .home-btn {
+            background-color: var(--success);
+            color: var(--light);
+            box-shadow: 0 4px 10px rgba(34, 197, 94, 0.25);
+        }
+
+        .home-btn:hover {
+            background-color: #16a34a;
+            box-shadow: 0 6px 15px rgba(34, 197, 94, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: var(--light);
+            box-shadow: 0 4px 10px rgba(108, 99, 255, 0.25);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 6px 15px rgba(108, 99, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .counter {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            h2 {
+                font-size: 22px;
+            }
+        }
+
+        /* Animation for form elements */
+        .form-group {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2>Create New Playlist</h2>
+                <p class="tagline">Organize educational content for your students</p>
+            </div>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="title"><i class="fas fa-heading"></i> Title</label>
+                    <input type="text" name="title" id="title" required placeholder="Enter playlist title">
+                </div>
+
+                <div class="form-group">
+                    <label for="description"><i class="fas fa-align-left"></i> Description</label>
+                    <textarea name="description" id="description" placeholder="Describe the content of this playlist"></textarea>
+                    <div class="counter" id="desc-counter">0/200</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="students"><i class="fas fa-users"></i> Assign to Students</label>
+                    <select name="students" id="students" multiple>
+                        {% for student in students %}
+                            <option value="{{ student.id }}">{{ student.usernamedb }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <a href="{% url 'teacher_index' %}" class="link-btn home-btn">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <button type="submit" name="action" value="create_playlist" class="submit-btn">
+                        <i class="fas fa-plus-circle"></i> Create Playlist
+                    </button>
+                </div>
+            </form>
+            
+            <div class="footer">
+                <p>Student Learning Application</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Description character counter
+        const description = document.getElementById('description');
+        const counter = document.getElementById('desc-counter');
+        
+        description.addEventListener('input', function() {
+            const length = this.value.length;
+            counter.textContent = `${length}/200`;
+            
+            if (length > 180) {
+                counter.style.color = '#ff6b6b';
+            } else {
+                counter.style.color = 'var(--text-light)';
+            }
+        });
+        
+        // Add subtle animation to form elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach((group, index) => {
+                group.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

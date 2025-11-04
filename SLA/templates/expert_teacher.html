@@ -1,0 +1,299 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Teachers | Our Faculty</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #d6eaf8 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to right, #2980b9, #2c3e50);
+            color: white;
+            margin-bottom: 30px;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .teacher-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .teacher-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 350px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .teacher-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin: 0 auto;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .teacher-card:hover .teacher-img {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .teacher-card h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .teacher-subject {
+            color: var(--primary);
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .teacher-exp {
+            background: var(--light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 0 auto 15px;
+            font-weight: 600;
+            color: var(--success);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .teacher-desc {
+            color: #555;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        
+        .teacher-quote {
+            background: linear-gradient(135deg, #fef9e7 0%, #fdebd0 100%);
+            padding: 15px;
+            border-left: 4px solid #f1c40f;
+            border-radius: 8px;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .teacher-quote:before {
+            content: """""";
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 60px;
+            color: #f1c40f;
+            font-family: Arial;
+            opacity: 0.3;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .teacher-card {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Our Expert Faculty</h1>
+        <p>Meet our dedicated team of educators with years of experience in shaping futures</p>
+    </div>
+    
+    <div class="container">
+        <div class="teacher-cards">
+            <div class="teacher-card">
+                <div class="badge">Top Educator</div>
+                <div class="card-header">
+                    <img src="{% static 'expert_teacher/teacher1.png' %}" alt="Professor Rajesh Prasad" class="teacher-img">
+                </div>
+                <div class="card-body">
+                    <h3>Prof. Rajesh Prasad</h3>
+                    <div class="teacher-subject">Computer Science</div>
+                    <div class="teacher-exp">10+ Years Experience</div>
+                    <p class="teacher-desc">Expert in algorithms, AI, and software development methodologies</p>
+                    <div class="teacher-quote">"Work Today Enjoy Tomorrow"</div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="teacher-card">
+                <div class="card-header">
+                    <img src="{% static 'expert_teacher/teacher2.jpg' %}" alt="Professor Anjali Mathur" class="teacher-img">
+                </div>
+                <div class="card-body">
+                    <h3>Prof. Anjali Mathur</h3>
+                    <div class="teacher-subject">Literature & Creative Writing</div>
+                    <div class="teacher-exp">8+ Years Experience</div>
+                    <p class="teacher-desc">Passionate about classical literature and modern writing techniques</p>
+                    <div class="teacher-quote">"Inspire, Educate, Empower"</div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="teacher-card">
+                <div class="badge">Mentor</div>
+                <div class="card-header">
+                    <img src="{% static 'expert_teacher/teacher3.png' %}" alt="Professor Amit Singh" class="teacher-img">
+                </div>
+                <div class="card-body">
+                    <h3>Prof. Amit Singh</h3>
+                    <div class="teacher-subject">Mathematics & Physics</div>
+                    <div class="teacher-exp">12+ Years Experience</div>
+                    <p class="teacher-desc">Specialized in advanced calculus and modern physics principles</p>
+                    <div class="teacher-quote">"Knowledge is Power"</div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2025 SLA. All rights reserved.</p>
+    </div>
+</body>
+</html>

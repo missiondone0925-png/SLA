@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SLA</title>
+    <style>
+        /* Make body full height and use flexbox */
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #4CA1AF, #2C3E50);
+            margin: 0;
+            padding: 0;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* full viewport height */
+        }
+
+        /* Main content centered */
+        main {
+            max-width: 900px;
+            margin: auto; /* horizontally center */
+            padding: 30px;
+            text-align: center;
+            flex: 1; /* takes available vertical space */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* vertically center */
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #f1f1f1;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            font-size: 1.1rem;
+        }
+
+        ul li {
+            margin: 10px 0;
+        }
+
+        ul li a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        ul li a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            box-shadow: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .telegram-logo,
+        .whatsapp-logo {
+            border-radius: 50%;
+        }
+
+        .social-link img {
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .social-link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+        }
+
+        p {
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    {% include 'header.html' %}
+    <main>
+        <h2>Contact Us</h2>
+        <p>There are multiple ways to reach us:</p>
+        <ul>
+            <li><a href="mailto:rajatchouksey615@gmail.com">📧 Email: rajatchouksey615@gmail.com</a></li>
+            <li><a href="tel:+919302932842">📞 Phone: +91 9302932842</a></li>
+        </ul>
+
+        <div class="contact-form">
+            <div class="social-link">
+                <a href="https://www.instagram.com/_rajat_chouksey" target="_blank">
+                    <img src="{% static 'Instagram.png' %}" alt="Instagram Logo">
+                </a>
+                <a href="https://www.instagram.com/_rajat_chouksey" target="_blank">Follow us on Instagram</a>
+            </div>
+            <div class="social-link">
+                <a href="https://t.me/rajat_chouksey06" target="_blank">
+                    <img src="{% static 'Telegram.png' %}" alt="Telegram Logo" class="telegram-logo">
+                </a>
+                <a href="https://t.me/rajat_chouksey06" target="_blank">Join us on Telegram</a>
+            </div>
+            <div class="social-link">
+                <a href="https://wa.me/9302932842" target="_blank">
+                    <img src="{% static 'WhatsApp.png' %}" alt="WhatsApp Logo" class="whatsapp-logo">
+                </a>
+                <a href="https://wa.me/9302932842" target="_blank">Chat with us on WhatsApp</a>
+            </div>
+        </div>
+
+        <p>"Your success is our priority — contact us for prompt support or any inquiries!"</p>
+    </main>
+    {% include 'footer.html' %}
+</body>
+</html>

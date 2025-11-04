@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ playlist.title }} - Playlist</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg, #4ca1af, #2c3e50);
+        padding: 20px;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        flex: 1; /* push footer to bottom */
+    }
+
+    h2 {
+        text-align: center;
+        color: #f7f9fc;
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    p.description {
+        text-align: center;
+        color: #f7f9fa;
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    h3 {
+        color: #ece7e7;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    li {
+        background: linear-gradient(135deg, #4ca1af, #2c3e50);
+        border-radius: 15px;
+        padding: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr; /* left - center - right */
+        align-items: center; /* vertical center */
+        justify-items: center; /* horizontal center */
+        gap: 15px;
+        text-align: center; /* so text is centered horizontally */
+    }
+
+    li:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .video-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    video {
+        max-width: 350px;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        background: #000;
+    }
+
+    .video-description {
+        font-size: 14px;
+        color: #ece4e4;
+    }
+
+    li.empty {
+        text-align: center;
+        font-size: 16px;
+        color: #999;
+        grid-column: span 3;
+    }
+</style>
+</head>
+<body>
+
+<main>
+{% block content %}
+<h2><b>{{ playlist.title }}</b></h2>
+<p class="description"><b>{{ playlist.description }}</b></p><br>
+
+<h3>Videos</h3>
+<ul>
+    {% for video in videos %}
+        <li>
+            <div class="video-title">{{ video.title }}</div>
+            {% if video.video_file %}
+                <video controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;">
+                    <source src="{{ video.video_file.url }}" type="video/mp4">
+                    <!-- <track src="{{ video.video_file.url }}.vtt" kind="subtitles" srclang="en" label="English" default> -->
+                </video>
+            {% endif %}
+            <div class="video-description"><b>{{ video.description }}</b></div>
+        </li>
+    {% empty %}
+        <li class="empty">No videos in this playlist yet.</li>
+    {% endfor %}
+    <!-- <a href="{% url 'teacher_index' %}" class="link-btn home-btn">Back to Dashboard</a> -->
+</ul>
+{% endblock %}
+</main>
+
+</body>
+</html>

@@ -1,0 +1,962 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLA - Student Learning Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2a4d69;
+      --secondary: #4b86b4;
+      --accent: #63ace5;
+      --light: #e1ebf7;
+      --lighter: #f7faff;
+      --dark: #1e3c5a;
+      --text: #333;
+      --text-light: #555;
+      --white: #ffffff;
+      --gradient: linear-gradient(135deg, var(--accent), var(--secondary));
+      --gradient-dark: linear-gradient(135deg, var(--dark), var(--primary));
+      --shadow: 0 10px 30px rgba(0,0,0,0.1);
+      --shadow-hover: 0 15px 35px rgba(0,0,0,0.2);
+      --transition: all 0.3s ease;
+      --radius: 16px;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--lighter);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Header */
+    header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: var(--white);
+      padding: 10px 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    
+    .logo-sla {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+    
+    .logo-full {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+    }
+    
+    .logo-icon {
+      font-size: 28px;
+      color: var(--accent);
+    }
+    
+    header nav {
+      display: flex;
+      gap: 30px;
+    }
+    
+    header nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      transition: var(--transition);
+      position: relative;
+      padding: 8px 0;
+    }
+    
+    header nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      left: 0;
+      background: var(--accent);
+      transition: var(--transition);
+      border-radius: 3px;
+    }
+    
+    header nav a:hover:after {
+      width: 100%;
+    }
+    
+    header nav a:hover {
+      color: var(--accent);
+    }
+    
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .auth-btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .login-btn {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--accent);
+    }
+    
+    .login-btn:hover {
+      background: var(--accent);
+    }
+    
+    .signup-btn {
+      background: var(--accent);
+      color: var(--white);
+      border: 2px solid var(--accent);
+    }
+    
+    .signup-btn:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+    
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--white);
+      margin: 3px 0;
+      transition: var(--transition);
+      border-radius: 5px;
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 40px 5%;
+      overflow: hidden;
+      background: var(--gradient-dark);
+    }
+    
+    .hero-content {
+      max-width: 650px;
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+    }
+    
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    
+    .hero-content h2 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--white);
+      padding: 18px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+      background: var(--secondary);
+    }
+    
+    .secondary-button {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+    
+    .secondary-button:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+    
+    .hero-image {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45%;
+      max-width: 600px;
+      z-index: 1;
+    }
+    
+    /* About Section */
+    .about-section {
+      padding: 100px 5%;
+      text-align: center;
+      background: var(--lighter);
+      position: relative;
+    }
+    
+    .section-title {
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 5px;
+      background: var(--gradient);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 5px;
+    }
+    
+    .about-section p {
+      max-width: 800px;
+      margin: 40px auto;
+      font-size: 1.2rem;
+      color: var(--text-light);
+    }
+    
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      min-width: 200px;
+    }
+    
+    .stat-item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    
+    .stat-text {
+      font-size: 1.1rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    /* Features Section */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      padding: 100px 5%;
+      max-width: 1300px;
+      margin: 0 auto;
+      background: var(--lighter);
+    }
+    
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px 30px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: var(--gradient);
+      z-index: -1;
+      transition: var(--transition);
+      opacity: 0;
+    }
+    
+    .feature-card:hover::before {
+      height: 100%;
+      opacity: 1;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-15px);
+      color: var(--white);
+    }
+    
+    .feature-card:hover h3,
+    .feature-card:hover p {
+      color: var(--white);
+    }
+    
+    .feature-icon {
+      width: 90px;
+      height: 90px;
+      background: var(--lighter);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    .feature-card:hover .feature-icon {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+    
+    .feature-icon i {
+      font-size: 40px;
+      color: var(--accent);
+      transition: var(--transition);
+    }
+    
+    .feature-card:hover .feature-icon i {
+      color: var(--white);
+    }
+    
+    .feature-card h3 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    
+    .feature-card p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+    
+    /* Team Section */
+    .team-section {
+      padding: 100px 5%;
+      background: var(--lighter);
+      text-align: center;
+      position: relative;
+    }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      max-width: 1300px;
+      margin: 80px auto 0;
+    }
+    
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    .team-card:hover {
+      transform: translateY(-15px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .team-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 320px;
+    }
+    
+    .team-img {
+      width: 100%;
+      height: 140%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    
+    .team-card:hover .team-img {
+      transform: scale(1.1);
+    }
+    
+    .team-info {
+      padding: 25px;
+    }
+    
+    .team-info h4 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    
+    .team-info p {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--lighter);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .social-links a:hover {
+      background: var(--accent);
+      color: var(--white);
+      transform: translateY(-5px);
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      background: var(--gradient);
+      color: var(--white);
+      padding: 100px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .cta-section h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    
+    .cta-section p {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+    
+    .cta-button.white {
+      background: var(--white);
+      color: var(--primary);
+    }
+    
+    .cta-button.white:hover {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      padding: 80px 5% 40px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 50px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    
+    .footer-column h3 {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .footer-column p {
+      opacity: 0.8;
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 15px;
+    }
+    
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .footer-links a i {
+      font-size: 14px;
+    }
+    
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--accent);
+      padding-left: 5px;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 50px;
+      margin-top: 50px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      opacity: 0.7;
+      font-size: 1rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .hero-image {
+        width: 40%;
+      }
+      
+      .hero-content h2 {
+        font-size: 3rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      
+      header nav.active {
+        display: flex;
+      }
+      
+      .auth-buttons {
+        display: none;
+      }
+      
+      .hamburger {
+        display: flex;
+      }
+      
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+      
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 80px;
+      }
+      
+      .hero-content {
+        max-width: 100%;
+      }
+      
+      .hero-content h2 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-image {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        margin: 40px auto 0;
+        top: 0;
+        right: 0;
+        transform: none;
+      }
+      
+      .hero-buttons {
+        justify-content: center;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .stats-container {
+        gap: 20px;
+      }
+      
+      .stat-item {
+        min-width: 160px;
+        padding: 20px;
+      }
+      
+      .stat-number {
+        font-size: 2.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .logo {
+        padding: 8px 15px;
+      }
+      
+      .logo-sla {
+        font-size: 24px;
+      }
+      
+      .logo-full {
+        font-size: 10px;
+      }
+      
+      .hero-content h2 {
+        font-size: 2rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+      }
+      
+      .cta-button {
+        justify-content: center;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .stats-container {
+        flex-direction: column;
+      }
+      
+      .stat-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon"><img src="{% static 'logo.png' %}" alt="SLA Logo" style="width:40px; height:40px; margin-bottom:5px;"></span>
+      <div class="logo-text">
+        <div class="logo-sla">SLA</div>
+        <div class="logo-full">STUDENT LEARNING APPLICATION</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="/">Home</a>
+      <a href="/interactive-lessons">Lessons</a>
+      <a href="/courses">Courses</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="auth-buttons">
+      <a href="/login" class="auth-btn login-btn">Login</a>
+      <a href="/signup" class="auth-btn signup-btn">Sign Up</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-rocket"></i> Transform Your Learning Journey</span>
+      <h2>Interactive Learning For The Digital Generation</h2>
+      <p>SLA is an innovative online platform designed to make education interactive, accessible, and enjoyable for every student. Join thousands of learners today!</p>
+      <div class="hero-buttons">
+        <a href="/signup" class="cta-button">Start Learning Now <i class="fas fa-arrow-right"></i></a>
+        <a href="/courses" class="cta-button secondary-button">Explore Courses <i class="fas fa-book-open"></i></a>
+      </div>
+    </div>
+    <img src="{% static 'front.png' %}" alt="Online Learning" class="hero-image">
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2 class="section-title">Welcome to SLA</h2>
+    <p>
+      SLA (Student Learning Application) is an innovative online learning platform designed to make education interactive, accessible, and enjoyable for every student. 
+      Our mission is to empower learners by providing personalized lessons, engaging exercises, and real-time progress tracking.
+    </p>
+    
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number">10K+</div>
+        <div class="stat-text">Active Students</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">200+</div>
+        <div class="stat-text">Courses</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">95%</div>
+        <div class="stat-text">Satisfaction Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-text">Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fas fa-chalkboard-teacher"></i>
+      </div>
+      <h3>Interactive Learning</h3>
+      <p>Hands-on lessons that keep students engaged and excited to learn with interactive exercises and simulations.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <h3>Progress Tracking</h3>
+      <p>Monitor your achievements and areas for improvement with detailed analytics and personalized reports.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fas fa-laptop-house"></i>
+      </div>
+      <h3>Learn Anywhere</h3>
+      <p>Access SLA from any device, anytime, with seamless synchronization across all your devices.</p>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img-container">
+          <img src="{% static 'expert_teacher/founder.png' %}" alt="Founder" class="team-img">
+        </div>
+        <div class="team-info">
+          <h4>Rajat Chouksey</h4>
+          <p>Founder & Visionary</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-container">
+          <img src="{% static 'expert_teacher/teacher2.jpg' %}" alt="Teacher" class="team-img">
+        </div>
+        <div class="team-info">
+          <h4>Anjali Mathur</h4>
+          <p>Lead Instructor</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-container">
+          <img src="{% static 'expert_teacher/teacher1.png' %}" alt="Developer" class="team-img">
+        </div>
+        <div class="team-info">
+          <h4>Rajesh Prasad</h4>
+          <p>Tech Lead</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Join the Future of Learning</h2>
+      <p>Start your journey with SLA today and unlock your potential with our innovative learning platform.</p>
+      <a href="/signup" class="cta-button white">Get Started For Free</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>About SLA</h3>
+        <p>SLA is dedicated to transforming education through technology, making learning accessible and effective for everyone.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="/"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="/courses"><i class="fas fa-chevron-right"></i> Courses</a></li>
+          <li><a href="/pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+          <li><a href="/blog"><i class="fas fa-chevron-right"></i> Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <ul class="footer-links">
+          <li><a href="/help"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+          <li><a href="/contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          <li><a href="/privacy"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="/terms"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 SLA - Student Learning Application | All Rights Reserved
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

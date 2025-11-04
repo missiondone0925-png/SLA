@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* Global Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            padding: 15px 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo img {
+            height: 40px;
+        }
+        .logo span {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin: 0;
+        }
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-links li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .nav-links li a i {
+            font-size: 1rem;
+            transition: transform 0.3s, color 0.3s;
+        }
+        .nav-links li a:hover i {
+            transform: scale(1.2);
+            filter: brightness(1.2);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        main h1 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        main p {
+            color: #f0f0f0;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .action-buttons a {
+            background: linear-gradient(135deg, #2c3e50, #1f2a38);
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            display: block;
+        }
+        .action-buttons a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">
+            <img src="{% static 'logo.png' %}" alt="SLA Logo">
+            <span>SLA - Student Dashboard</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{% url 'student_index' %}"><i class="fas fa-home" style="color:#ffffff;"></i> Home</a></li>
+            <li><a href="{% url 'student_courses' %}"><i class="fas fa-book-open" style="color:#ffffff;"></i> Courses</a></li>
+            <li><a href="{% url 'student_quizzes' %}"><i class="fas fa-pen" style="color:#ffffff;"></i> Quizzes</a></li>
+            <li><a href="{% url 'teacher_logout' %}"><i class="fas fa-sign-out-alt" style="color:#ffffff;"></i> Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1>Welcome to the Student Dashboard</h1>
+    <p>Select an option from the menu to get started.</p>
+
+    <div class="action-buttons">
+        <a href="{% url 'student_courses' %}">📚 View Courses</a>
+        <a href="{% url 'student_quizzes' %}">📝 Take Quizzes</a>
+        <a href="{% url 'student_profile' %}">👤 View Profile</a>
+        <a href="{% url 'student_logout' %}">🚪 Logout</a>
+    </div>
+</main>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

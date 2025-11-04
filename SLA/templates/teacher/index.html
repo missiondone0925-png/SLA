@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* Ensure full height layout */
+        html, body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #4ca1af, #2c3e50);
+            background-attachment: fixed;
+            color: #f5f5f5;
+        }
+
+        /* Header */
+        header { 
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            padding: 15px 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo img {
+            height: 40px;
+        }
+        .logo span {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin: 0;
+        }
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        .nav-links li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffd166;
+        }
+        .nav-links li a i {
+            margin-right: 6px;
+            font-size: 1.2rem;
+            transition: transform 0.3s, color 0.3s;
+        }
+        .nav-links li a:hover i {
+            transform: scale(1.2);
+            filter: brightness(1.2);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+        main h1 {
+            text-align: center;
+            color: #ffd166;
+        }
+        main p {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .action-card {
+            background: #2c3e50;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+            display: block;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            background: #1f2a38;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">
+            <img src="{% static 'logo.png' %}" alt="SLA Logo">
+            <span>SLA - Teacher Dashboard</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}"><i class="fas fa-home" style="color:#ffffff;"></i> Home</a></li>
+            <li><a href="{% url 'profile' %}"><i class="fas fa-user" style="color:#ffffff;"></i> Profile</a></li>
+            <li><a href="{% url 'teacher_courses' %}"><i class="fas fa-book" style="color:#ffffff;"></i> Courses</a></li>
+            <li><a href="{% url 'teacher_create_playlist' %}"><i class="fas fa-list" style="color:#ffffff;"></i> Add Playlist</a></li>
+            <li><a href="{% url 'teacher_logout' %}"><i class="fas fa-sign-out-alt" style="color:#ffffff;"></i> Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1>Welcome to the Teacher Dashboard</h1>
+    <p>Manage your courses, track student progress, and update your profile easily.</p>
+
+    <div class="dashboard-grid">
+        <a href="{% url 'teacher_courses' %}" class="action-card">📚 View Courses</a>
+        <a href="{% url 'teacher_quizzes' %}" class="action-card">📋 View Quizzes</a>
+        <a href="{% url 'teacher_create_playlist' %}" class="action-card">➕ Add New Playlist</a>
+        <a href="{% url 'teacher_add_video' %}" class="action-card">➕ Add New Video</a>
+        <a href="{% url 'teacher_add_pdf' %}" class="action-card">➕ Add New PDF</a>
+        <a href="{% url 'teacher_add_quiz' %}" class="action-card">➕ Add New Quiz</a>
+        <a href="{% url 'teacher_reports' %}" class="action-card">📊 View Reports</a>
+        <a href="{% url 'teacher_logout' %}" class="action-card">🚪 Logout</a>
+    </div>
+</main>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

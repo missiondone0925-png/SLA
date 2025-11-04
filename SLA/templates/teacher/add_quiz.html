@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #2c3e50, #4ca1af);
+      color: #fff;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .form-container {
+      background: #fff;
+      color: #333;
+      padding: 30px 25px;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      color: #1565c0;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      background-color: #f9f9f9;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #42a5f5;
+      box-shadow: 0 0 6px rgba(66, 165, 245, 0.4);
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      max-height: 200px;
+    }
+
+    /* Buttons container */
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    button,
+    .link-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.3s ease, transform 0.2s ease;
+      text-decoration: none;
+    }
+
+    button {
+      background: linear-gradient(135deg,  #093157,#1e88e5);
+      color: white;
+    }
+
+    button:hover {
+      background: #1e88e5;
+      transform: translateY(-2px);
+    }
+
+    .home-btn {
+      background: linear-gradient(135deg, #4a9de6, #093157);
+      color: #fff;
+    }
+    .home-btn:hover {
+      background: #093157;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  {% include 'header.html' %}
+  <main>
+    <div class="form-container">
+      <h1>Add a New Quiz</h1>
+      <form method="post" action="{% url 'teacher_add_quiz' %}">
+        {% csrf_token %}
+        
+        <label for="quiz_title">Quiz Title:</label>
+        <input type="text" id="quiz_title" name="quiz_title" required>
+
+        <label for="quiz_description">Description:</label>
+        <textarea id="quiz_description" name="quiz_description" required></textarea>
+
+        <label for="playlist">Select Course:</label>
+        <select name="playlist" id="playlist" required>
+          {% for playlist in playlists %}
+            <option value="{{ playlist.id }}">{{ playlist.title }}</option>
+          {% endfor %}
+        </select>
+
+        <!-- Buttons side by side -->
+        <div class="button-group">
+          <button type="submit">Add Quiz</button>
+          <a href="{% url 'teacher_index' %}" class="link-btn home-btn">Back to Dashboard</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  {% include 'footer.html' %}
+</body>
+</html>
